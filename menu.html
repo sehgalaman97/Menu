@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+
+  <script>
+    function sendNotification(item) {
+      fetch("https://maker.ifttt.com/trigger/menu_item/with/key/juVAuppoLM7ULdDaBJS9Xj53ilJyit54DnDoKkHp22p", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          value1: item
+        })
+      })
+      .then(() => {
+        alert(item + " sent!");
+      })
+      .catch(() => {
+        alert("Failed to send notification");
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <h2>Starter</h2>
+  <button onclick="sendNotification('Momos')">Momos</button>
+  <button onclick="sendNotification('Dhokla')">Dhokla</button>
+
+  <h2>Main Course</h2>
+  <button onclick="sendNotification('Palak paneer with roti')">
+    Palak paneer with roti
+  </button>
+
+  <h2>Desert</h2>
+  <button onclick="sendNotification('Gajar ka halwa')">
+    Gajar ka halwa
+  </button>
+  <button onclick="sendNotification('Strawberry cake')">
+    Strawberry cake
+  </button>
+
+</body>
+</html>
+
+
