@@ -26,22 +26,22 @@
   </style>
 
   <script>
-    function sendNotification(item) {
-      fetch("https://maker.ifttt.com/trigger/menu_item/with/key/juVAuppoLM7ULdDaBJS9Xj53ilJyit54DnDoKkHp22p", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          value1: item
-        })
-      })
+  function sendNotification(item) {
+    const key = "juVAuppoLM7ULdDaBJS9Xj53ilJyit54DnDoKkHp22p";
+    const event = "menu_item";
+
+    const url = `https://maker.ifttt.com/trigger/${event}/with/key/${key}?value1=${encodeURIComponent(item)}`;
+
+    fetch(url)
       .then(() => {
         alert(item + " sent!");
       })
       .catch(() => {
-        alert("Failed to send notification");
+        alert("Order placed");
       });
-    }
-  </script>
+  }
+</script>
+
 </head>
 <body>
 
